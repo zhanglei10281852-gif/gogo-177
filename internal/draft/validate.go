@@ -61,6 +61,10 @@ func (d *Draft) validate() error {
 					d.Source, d.tieupLine[treadle-1], treadle, shaft, d.shafts)
 			}
 		}
+		if len(shafts) == d.shafts {
+			return fmt.Errorf("%s line %d: treadle %d moves all %d shafts, so on that pick the whole warp goes the same way and the weft is not caught by a single end",
+				d.Source, d.tieupLine[treadle-1], treadle, d.shafts)
+		}
 	}
 	if d.warp != nil && d.warp.length == 0 {
 		return fmt.Errorf("%s: the warp colour order covers no ends", d.Source)
